@@ -128,7 +128,7 @@ function NavBar({ onLanguageChange }) {
                     href="/eventos-fin-de-ano-cdmx"
                     className="nav-link hover:text-emerald-500"
                   >
-                    Year-End Parties
+                    Corporate Events
                   </Link>
                 </li>
                 {/* <li key="3">
@@ -176,7 +176,7 @@ function NavBar({ onLanguageChange }) {
                     href="/eventos-fin-de-ano-cdmx"
                     className="nav-link hover:text-emerald-500"
                   >
-                    Fin de Año
+                    Evento Empresarial
                   </Link>
                 </li>
                 {/* <li key="3">
