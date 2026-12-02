@@ -12,6 +12,7 @@ import Calendario from '../components/Calendario';
 import useCalendlyTracking from '../lib/useCalendlyTracking';
 import RevistasPopup from '../components/RevistasPopup';
 import dynamic from 'next/dynamic';
+import { FaWhatsapp } from 'react-icons/fa';
 
 const PopupTestimonios = dynamic(
   () => import('../components/PopupTestimonios/index'),
@@ -29,6 +30,146 @@ const whatsappEs = `https://wa.me/525549242477?text=${encodeURIComponent(
 const whatsappEn = `https://wa.me/525549242477?text=${encodeURIComponent(
   "Hi, I'd like to book a year-end party at Cantina La Llorona (group of 10+) with the complimentary mariachi or son cubano. What availability do you have?"
 )}`;
+
+const GOLD = '#f2a93b';
+const GAGALIN = { fontFamily: "'Gagalin-Regular', sans-serif" };
+
+const TXT = {
+  es: {
+    title: 'Tu invitación de fin de año',
+    sub: 'Así funciona, en tres pasos.',
+    steps: [
+      { h: 'Reserva para 10 o más', d: 'Cualquier día de diciembre: posada, cena de empresa o reunión con amigos.' },
+      { h: 'Elige tu música', d: 'Mariachi o son cubano, lo que más vaya con tu grupo.' },
+      { h: 'La música va por la casa', d: 'Te invitamos un set completo en vivo para tu mesa.' },
+    ],
+    stubTop: 'Invita la casa',
+    stubBig: 'Set completo',
+    stubSub: 'de mariachi o son cubano en vivo',
+    cta: 'Reserva por WhatsApp',
+    occasions: ['Posadas', 'Cenas de empresa', 'Reuniones con amigos', 'Despedidas de año'],
+    links: [
+      { href: '/paquetes', label: 'Ver paquetes y eventos' },
+      { href: '/eventos-empresariales', label: 'Eventos empresariales' },
+    ],
+    note: 'Las fechas de diciembre se llenan rápido. Solo por reservación.',
+  },
+  en: {
+    title: 'Your year-end invitation',
+    sub: 'Here is how it works, in three steps.',
+    steps: [
+      { h: 'Book for 10 or more', d: 'Any day in December: posada, company dinner or a night out with friends.' },
+      { h: 'Pick your music', d: 'Mariachi or son cubano, whatever suits your group.' },
+      { h: 'The music is on us', d: 'We invite a full live set for your table.' },
+    ],
+    stubTop: 'On the house',
+    stubBig: 'Full set',
+    stubSub: 'of live mariachi or son cubano',
+    cta: 'Book on WhatsApp',
+    occasions: ['Posadas', 'Company dinners', 'Friends nights', 'Year-end farewells'],
+    links: [
+      { href: '/paquetes', label: 'See packages and events' },
+      { href: '/eventos-empresariales', label: 'Corporate events' },
+    ],
+    note: 'December dates fill up fast. Reservation only.',
+  },
+};
+
+// Sección "cómo funciona" con forma de boleto de invitación: pasos a la
+// izquierda, talón dorado perforado a la derecha (abajo en celular).
+function Invitacion({ t, whatsapp }) {
+  return (
+    <section className="max-w-[980px] mx-auto mt-20 px-4">
+      <h2
+        className="text-center text-4xl md:text-5xl text-[#F4F1EE] mb-3"
+        style={GAGALIN}
+      >
+        {t.title}
+      </h2>
+      <div className="text-center text-lg text-[#b9c4bd] mb-10">{t.sub}</div>
+
+      <div
+        className="flex flex-col md:flex-row rounded-[28px] overflow-hidden"
+        style={{
+          background: '#0c1d14',
+          boxShadow: `0 0 0 1px ${GOLD}59, 0 30px 80px -30px ${GOLD}66`,
+        }}
+      >
+        <ol className="flex-1 p-7 md:p-12 space-y-8 text-left">
+          {t.steps.map((s, i) => (
+            <li key={s.h} className="flex items-start gap-5">
+              <span
+                aria-hidden="true"
+                className="shrink-0 w-14 h-14 rounded-full grid place-items-center text-2xl text-[#020a06]"
+                style={{ ...GAGALIN, background: i === 2 ? GOLD : '#3eeb91' }}
+              >
+                {i + 1}
+              </span>
+              <div>
+                <div className="text-xl md:text-2xl font-bold text-[#F4F1EE]">
+                  {s.h}
+                </div>
+                <div className="text-base md:text-lg text-[#b9c4bd] mt-1">
+                  {s.d}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <div
+          className="relative md:w-[360px] p-8 md:p-10 flex flex-col justify-center items-center text-center text-[#020a06] border-t-[3px] md:border-t-0 md:border-l-[3px] border-dashed border-[#020a06]/50"
+          style={{ background: `linear-gradient(160deg, ${GOLD}, #e07b24)` }}
+        >
+          {/* muescas del boleto, del color del fondo de la página */}
+          <span aria-hidden="true" className="absolute w-8 h-8 rounded-full bg-[#020a06] -top-4 -left-4" />
+          <span aria-hidden="true" className="absolute w-8 h-8 rounded-full bg-[#020a06] -top-4 -right-4 md:right-auto md:top-auto md:-left-4 md:-bottom-4" />
+
+          <div className="text-lg font-semibold">{t.stubTop}</div>
+          <div className="text-5xl leading-none my-3" style={GAGALIN}>
+            {t.stubBig}
+          </div>
+          <div className="text-lg font-medium mb-7">{t.stubSub}</div>
+          <a
+            href={whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 whitespace-nowrap bg-[#020a06] text-[#F4F1EE] font-semibold py-3 px-6 rounded-full hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#020a06] transition"
+          >
+            <FaWhatsapp className="text-[#3eeb91] text-xl" aria-hidden="true" />
+            {t.cta}
+          </a>
+        </div>
+      </div>
+
+      <ul className="flex flex-wrap justify-center gap-3 mt-10">
+        {t.occasions.map((o) => (
+          <li
+            key={o}
+            className="rounded-full border border-[#3eeb91]/40 px-4 py-2 text-[#F4F1EE]"
+          >
+            {o}
+          </li>
+        ))}
+      </ul>
+
+      <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 mt-6">
+        {t.links.map((l) => (
+          <Link
+            key={l.href}
+            href={l.href}
+            className="text-[#3eeb91] hover:text-[#F4F1EE] font-semibold"
+            style={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}
+          >
+            {l.label}
+          </Link>
+        ))}
+      </div>
+
+      <div className="text-center text-[#b9c4bd] mt-6">{t.note}</div>
+    </section>
+  );
+}
 
 const btn =
   'inline-block bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-lg transition';
@@ -208,43 +349,7 @@ export default function EventosFinDeAno() {
               </a>
             </section>
 
-            <section className="max-w-2xl mx-auto pt-12 px-6 text-center text-[#F4F1EE]">
-              <h2 className="text-3xl md:text-4xl font-bold mb-2 text-[#3eeb91]">
-                🎄 ¿Cómo funciona?
-              </h2>
-              <ul className="text-lg text-left inline-block my-6 space-y-2">
-                <li>1. Reserva en diciembre para <strong>10 personas o más</strong>.</li>
-                <li>2. Elige: <strong>mariachi o son cubano</strong>.</li>
-                <li>3. Te invitamos un <strong>set completo en vivo</strong> para tu grupo.</li>
-              </ul>
-              <p className="mb-4 text-lg">
-                Ideal para posadas, cenas de empresa, reuniones con amigos y
-                despedidas de año.{' '}
-                <Link href="/paquetes" className="text-[#3eeb91]" style={{ textDecoration: 'underline' }}>
-                  Ver paquetes y eventos
-                </Link>{' '}
-                ·{' '}
-                <Link
-                  href="/eventos-empresariales"
-                  className="text-[#3eeb91]" style={{ textDecoration: 'underline' }}
-                >
-                  Eventos empresariales
-                </Link>
-              </p>
-
-              <p className="text-xl font-semibold mb-4 text-[#3eeb91]">
-                🎟 Fechas de diciembre limitadas. Solo por reservación.
-              </p>
-
-              <a
-                href={whatsappEs}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={btn}
-              >
-                Reserva tu grupo por WhatsApp
-              </a>
-            </section>
+            <Invitacion t={TXT.es} whatsapp={whatsappEs} />
 
             {/* Testimonios, Revistas */}
             <div className="overflow-hidden bg-black mt-16 py-8">
@@ -349,19 +454,7 @@ export default function EventosFinDeAno() {
               </div>
             </section>
 
-            <div className="max-w-[800px] mx-auto text-center px-4 mt-8">
-              <p className="text-xl font-semibold mb-4 text-[#3eeb91]">
-                🎟 Limited December dates. Reservation only.
-              </p>
-              <a
-                href={whatsappEn}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={btn}
-              >
-                Book your group on WhatsApp
-              </a>
-            </div>
+            <Invitacion t={TXT.en} whatsapp={whatsappEn} />
           </>
         )}
       </div>
