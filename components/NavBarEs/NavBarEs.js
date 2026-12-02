@@ -125,10 +125,10 @@ function NavBar({ onLanguageChange }) {
                 </li>
                 <li key="3">
                   <Link
-                    href="/chiles-en-nogada-cdmx"
+                    href="/eventos-fin-de-ano-cdmx"
                     className="nav-link hover:text-emerald-500"
                   >
-                    September Mariachi
+                    Corporate Events
                   </Link>
                 </li>
                 {/* <li key="3">
@@ -173,10 +173,10 @@ function NavBar({ onLanguageChange }) {
                 </li>
                 <li key="3">
                   <Link
-                    href="/chiles-en-nogada-cdmx"
+                    href="/eventos-fin-de-ano-cdmx"
                     className="nav-link hover:text-emerald-500"
                   >
-                    Septiembre Mariachi
+                    Evento Empresarial
                   </Link>
                 </li>
                 {/* <li key="3">
