@@ -48,10 +48,6 @@ const TXT = {
     stubSub: 'de mariachi o son cubano en vivo',
     cta: 'Reserva por WhatsApp',
     occasions: ['Posadas', 'Cenas de empresa', 'Reuniones con amigos', 'Despedidas de año'],
-    links: [
-      { href: '/paquetes', label: 'Ver paquetes y eventos' },
-      { href: '/eventos-empresariales', label: 'Eventos empresariales' },
-    ],
     note: 'Las fechas de diciembre se llenan rápido. Solo por reservación.',
   },
   en: {
@@ -67,10 +63,6 @@ const TXT = {
     stubSub: 'of live mariachi or son cubano',
     cta: 'Book on WhatsApp',
     occasions: ['Posadas', 'Company dinners', 'Friends nights', 'Year-end farewells'],
-    links: [
-      { href: '/paquetes', label: 'See packages and events' },
-      { href: '/eventos-empresariales', label: 'Corporate events' },
-    ],
     note: 'December dates fill up fast. Reservation only.',
   },
 };
@@ -153,20 +145,7 @@ function Invitacion({ t, whatsapp }) {
         ))}
       </ul>
 
-      <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 mt-6">
-        {t.links.map((l) => (
-          <Link
-            key={l.href}
-            href={l.href}
-            className="text-[#3eeb91] hover:text-[#F4F1EE] font-semibold"
-            style={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}
-          >
-            {l.label}
-          </Link>
-        ))}
-      </div>
-
-      <div className="text-center text-[#b9c4bd] mt-6">{t.note}</div>
+      <div className="text-center text-[#b9c4bd] mt-8">{t.note}</div>
     </section>
   );
 }
